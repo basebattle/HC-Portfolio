@@ -5,7 +5,7 @@ const link = "hover:text-foreground transition-colors";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 px-4 sm:px-6 lg:px-8 pt-14 pb-8" style={{ background: "#080F16" }}>
+    <footer className="glass rounded-t-[2.5rem] px-4 sm:px-6 lg:px-8 pt-14 pb-8">
       <p aria-hidden className="max-w-6xl mx-auto mb-10 font-serif leading-none text-center sm:text-left text-[13vw] xl:text-[10.5rem] text-foreground/[0.07] select-none whitespace-nowrap">Piyush Sharma</p>
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-foreground/50">
         <p>&copy; {new Date().getFullYear()} Piyush Sharma. Views are my own.</p>

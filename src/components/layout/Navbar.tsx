@@ -33,7 +33,7 @@ export default function Navbar() {
   });
 
   return (
-    <header className="fixed top-3 inset-x-3 z-50 max-w-6xl mx-auto rounded-[2rem] border border-white/12 backdrop-blur-xl" style={{ background: "rgba(10,18,27,0.82)" }}>
+    <header className="glass nav-glass !fixed top-3 inset-x-3 z-50 max-w-6xl mx-auto rounded-[2rem]">
       <div className="pl-6 pr-3 h-16 flex items-center justify-between gap-4">
         <Link href="/" onClick={() => setOpen(false)} className="flex flex-col leading-tight">
           <span className="font-serif text-lg text-[#F5ECD7]">Piyush Sharma</span>

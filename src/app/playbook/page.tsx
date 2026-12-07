@@ -49,7 +49,7 @@ export default function PlaybookPage() {
             <p>
               Modern healthcare systems are currently trapped in a state of &quot;digital lethargy.&quot; Legacy infrastructure and fragmented data silos act as a tax on clinical outcomes and operational margins. This playbook outlines a four-pillar methodology designed to transition healthcare organisations from reactive entities into proactive, intelligence-led systems.
             </p>
-            <p className="p-6 rounded-2xl bg-white/5 border border-white/10 italic text-white/90 shadow-xl my-8">
+            <p className="glass p-6 rounded-2xl italic text-white/90 shadow-xl my-8">
               The core thesis is simple: <strong className="text-neon-teal">Readiness governs the Interoperability layer, which in turn enables Efficiency and safe Care Delivery.</strong> By treating AI governance not as a hurdle but as the foundational substrate, we create the conditions for the automation of administrative friction and the deployment of real-time clinical risk triage. We are no longer building better databases. We are building the &quot;Reasoning Layer&quot; for the hospital of the future.
             </p>
           </AnimateIn>
@@ -157,7 +157,7 @@ export default function PlaybookPage() {
             <div className="mt-16 pt-12 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <Link 
                 href="/about"
-                className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group"
+                className="flex items-center gap-3 glass p-4 rounded-2xl group"
               >
                 <div className="w-10 h-10 rounded-full bg-neon-teal/10 flex items-center justify-center text-neon-teal">
                    <FileText size={18} />
@@ -169,7 +169,7 @@ export default function PlaybookPage() {
               </Link>
               <Link 
                 href="/projects"
-                className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group"
+                className="flex items-center gap-3 glass p-4 rounded-2xl group"
               >
                 <div className="w-10 h-10 rounded-full bg-neon-pink/10 flex items-center justify-center text-neon-pink">
                    <Globe size={18} />
@@ -183,7 +183,7 @@ export default function PlaybookPage() {
                 href="https://github.com/basebattle"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group"
+                className="flex items-center gap-3 glass p-4 rounded-2xl group"
               >
                 <div className="w-10 h-10 rounded-full bg-neon-blue/10 flex items-center justify-center text-neon-blue">
                    <Github size={18} />

@@ -3,8 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import type { Figure, GroupId } from "@/data/projects";
 
 export const primaryButton = "inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold bg-neon-teal text-background hover:shadow-[0_0_32px_rgba(0,245,212,0.45)] transition-shadow";
-export const secondaryButton = "inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-medium border border-white/25 text-foreground hover:border-white/60 hover:bg-white/5 transition-colors";
-export const card = "rounded-3xl border border-white/10 bg-white/[0.03] p-6";
+export const secondaryButton = "glass inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-medium text-foreground";
+export const card = "glass rounded-3xl p-6";
 export const shell = "max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8";
 
 // One colour per decision group, used wherever a case appears
@@ -66,7 +66,7 @@ export function ProjectCard({ href, group, question, name, problem, built, figur
   href: string; group: GroupId; question: string; name: string; problem: string; built: string; figure?: Figure; live: boolean;
 }) {
   return (
-    <Link href={href} className="lift reveal flex flex-col gap-4" style={{ "--accent": ACCENT[group] } as React.CSSProperties}>
+    <Link href={href} className="glass lift reveal flex flex-col gap-4" style={{ "--accent": ACCENT[group] } as React.CSSProperties}>
       <span className="flex items-center justify-between gap-3">
         <span className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: ACCENT[group] }}>{name}</span>
         <ArrowUpRight size={18} className="shrink-0 text-foreground/50" />

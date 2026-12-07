@@ -30,7 +30,7 @@ export default function AboutPage() {
     <main className="pb-16">
       <PageHeader eyebrow="About" title="Piyush Sharma" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-10 md:grid-cols-[2fr_1fr] items-start">
-        <p className="text-2xl leading-relaxed font-serif text-foreground/85">
+        <p className="glass panel p-6 sm:p-10 text-2xl leading-relaxed font-serif text-foreground/85">
           I am a healthcare consultant who helps leaders decide where AI is worth the money and the risk. I trained as a physiotherapist
           and then in hospital administration, so I look at a workflow from both the bedside and the balance sheet. I build my own proof,
           because a working prototype exposes bad assumptions faster than a slide does.

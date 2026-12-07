@@ -25,7 +25,7 @@ const anchor = (title: string) => title.toLowerCase().replaceAll(" ", "-");
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section id={anchor(title)} className="reveal scroll-mt-28 border-t border-white/10 pt-8 flex flex-col gap-4">
+    <section id={anchor(title)} className="glass reveal scroll-mt-28 rounded-3xl p-6 sm:p-8 flex flex-col gap-4">
       <h2 className="text-3xl font-serif text-foreground">{title}</h2>
       {children}
     </section>
@@ -52,22 +52,22 @@ export default async function CasePage({ params }: Props) {
           <p className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: accent }}>{p.name}</p>
           <p className="text-sm font-mono text-foreground/55">Prototype on synthetic or test data</p>
         </div>
-        {Visual && <div className="panel visual-bed rise p-7" style={{ animationDelay: "0.12s" }}><Visual /></div>}
+        {Visual && <div className="glass panel visual-bed rise p-7" style={{ animationDelay: "0.12s" }}><Visual /></div>}
       </header>
 
       <div className={`${shell} pb-24 grid lg:grid-cols-[14rem_1fr] gap-12`}>
         <nav aria-label="On this page" className="hidden lg:block">
-          <ol className="sticky top-28 flex flex-col border-l border-white/10">
+          <ol className="glass !sticky top-28 rounded-3xl p-3 flex flex-col">
             {SECTIONS.map((title) => (
               <li key={title}>
-                <a href={`#${anchor(title)}`} className="block pl-4 py-1.5 text-sm text-foreground/55 border-l -ml-px border-transparent hover:border-neon-teal hover:text-foreground">
+                <a href={`#${anchor(title)}`} className="block px-3 py-1.5 rounded-full text-sm text-foreground/65 hover:bg-white/10 hover:text-foreground">
                   {title}
                 </a>
               </li>
             ))}
           </ol>
         </nav>
-        <article className="max-w-3xl flex flex-col gap-12 min-w-0">
+        <article className="max-w-3xl flex flex-col gap-6 min-w-0">
         <Block title="The problem">
           <p className={body}>{p.problem}</p>
           {p.market && <div className={card}><FigureBlock figure={p.market} /></div>}

@@ -18,7 +18,7 @@ export default function WorkIndex() {
             key={t ?? "all"}
             onClick={() => setTag(t)}
             aria-pressed={tag === t}
-            className={`px-4 py-2 rounded-full text-sm border cursor-pointer ${tag === t ? "border-neon-teal bg-neon-teal text-background font-semibold" : "border-white/15 text-foreground/65 hover:text-foreground"}`}
+            className={`px-4 py-2 rounded-full text-sm border cursor-pointer ${tag === t ? "border-neon-teal bg-neon-teal text-background font-semibold" : "glass border-white/15 text-foreground/65 hover:text-foreground"}`}
           >
             {t ?? "All"}
           </button>

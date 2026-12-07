@@ -201,7 +201,7 @@ export default function ClaimsFlow() {
   ];
 
   return (
-    <div className="panel overflow-hidden">
+    <div className="glass panel overflow-hidden">
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 sm:px-8 pt-6">
         <p className="text-sm text-foreground/70">
           Claims moving to adjudication. <span className="text-neon-pink">Pink</span> will be denied.{" "}

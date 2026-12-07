@@ -45,22 +45,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Page atmosphere: a faint ruled grid under two colour blooms, plus film grain */
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1100px;
-  z-index: -1;
-  background:
-    radial-gradient(700px 480px at 85% 0%, rgba(0, 183, 255, 0.14), transparent 70%),
-    radial-gradient(600px 420px at 0% 30%, rgba(0, 245, 212, 0.09), transparent 70%),
-    linear-gradient(rgba(232, 237, 240, 0.045) 1px, transparent 1px) 0 0 / 100% 64px,
-    linear-gradient(90deg, rgba(232, 237, 240, 0.045) 1px, transparent 1px) 50% 0 / 64px 100%;
-  mask-image: linear-gradient(#000 55%, transparent);
-  pointer-events: none;
-}
-
 body::after {
   content: "";
   position: fixed;
@@ -89,10 +73,78 @@ html {
 }
 
 @layer components {
+  /* Liquid glass: frosted fill, bright rim, and a highlight that tracks the pointer */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025) 38%, rgba(255, 255, 255, 0.015) 68%, rgba(255, 255, 255, 0.07)), rgba(15, 25, 35, 0.38);
+    -webkit-backdrop-filter: blur(14px) saturate(190%);
+    backdrop-filter: blur(14px) saturate(190%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -12px 24px -18px rgba(0, 245, 212, 0.45),
+      inset 0 0 32px rgba(255, 255, 255, 0.03),
+      0 30px 60px -34px rgba(0, 0, 0, 0.85);
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 70%, rgba(0, 245, 212, 0.55));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.13), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .glass:hover::after {
+    opacity: 1;
+  }
+
   .panel {
     border-radius: 2rem;
-    border: 1px solid rgba(232, 237, 240, 0.12);
-    background: linear-gradient(160deg, rgba(232, 237, 240, 0.045), rgba(8, 15, 22, 0.75));
+  }
+
+  /* Denser than other glass so page text never competes with the menu */
+  .nav-glass {
+    background-color: rgba(13, 22, 31, 0.72);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    width: 60vmax;
+    height: 60vmax;
+  }
+  .orb-a {
+    top: -25vmax;
+    right: -18vmax;
+    background: radial-gradient(closest-side, rgba(0, 183, 255, 0.3), transparent);
+  }
+  .orb-b {
+    top: 25vh;
+    left: -30vmax;
+    background: radial-gradient(closest-side, rgba(0, 245, 212, 0.2), transparent);
+  }
+  .orb-c {
+    bottom: -35vmax;
+    right: 5vw;
+    background: radial-gradient(closest-side, rgba(255, 0, 122, 0.16), transparent);
   }
 
   .chip {
@@ -125,9 +177,7 @@ html {
 
   .lift {
     border-radius: 1.5rem;
-    border: 1px solid rgba(232, 237, 240, 0.1);
     padding: 1.5rem;
-    background: rgba(232, 237, 240, 0.03);
     transition: translate 0.25s, border-color 0.25s, box-shadow 0.25s;
   }
   .lift:hover {
@@ -163,7 +213,7 @@ html {
   .visual-bed {
     background:
       radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent),
-      rgba(8, 15, 22, 0.6);
+      rgba(8, 15, 22, 0.3);
   }
 
   .slab {
@@ -171,17 +221,14 @@ html {
     align-items: baseline;
     gap: 1.25rem;
     padding: 1.25rem 1.5rem;
-    border-radius: 1rem;
-    border: 1px solid rgba(0, 245, 212, 0.25);
-    background: linear-gradient(180deg, rgba(0, 245, 212, 0.09), rgba(0, 183, 255, 0.03));
-    box-shadow: 0 10px 0 -4px rgba(0, 183, 255, 0.12);
+    border-radius: 1.25rem;
   }
 
   .cta {
     background:
       radial-gradient(500px 300px at 15% 0%, rgba(0, 245, 212, 0.2), transparent 70%),
       radial-gradient(500px 300px at 85% 100%, rgba(255, 0, 122, 0.16), transparent 70%),
-      rgba(8, 15, 22, 0.7);
+      rgba(15, 25, 35, 0.35);
   }
 
   .range {
@@ -217,7 +264,17 @@ html {
 /* Motion. Content is fully visible without it. */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
-    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .orb {
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  .orb-b {
+    animation-duration: 31s;
+  }
+  .orb-c {
+    animation-duration: 27s;
+    animation-direction: alternate-reverse;
   }
   .flow-node {
     animation: pulse-node 3.15s infinite;
@@ -254,4 +311,17 @@ html {
 @keyframes pulse-node {
   0%, 12% { background: var(--neon-teal); box-shadow: 0 0 14px var(--neon-teal); }
   30%, 100% { background: transparent; box-shadow: none; }
+}
+
+@keyframes drift {
+  to { transform: translate3d(-8vw, 10vh, 0) scale(1.15); }
+}
+
+/* Solid surfaces for people who ask for less transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #16222e;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }

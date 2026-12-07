@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Serif_Display, DM_Sans, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import Backdrop from "@/components/fx/Backdrop";
 import "./globals.css";
 import { HEADLINE, SITE_URL } from "@/lib/site";
 
@@ -55,6 +56,7 @@ export default function RootLayout({
       <body
         className={`${dmSerifDisplay.variable} ${dmSans.variable} ${jetbrainsMono.variable} antialiased`}
       >
+        <Backdrop />
         <Navbar />
         {children}
         <Footer />
