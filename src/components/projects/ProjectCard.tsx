@@ -16,6 +16,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   const router = useRouter();
   const [isHovered, setIsHovered] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const isLive = Boolean(project.live);
   const colors = DOMAIN_COLORS[project.category] || { striking: "#00d4aa", muted: "rgba(0, 212, 170, 0.1)" };
 
   useEffect(() => {
@@ -107,17 +108,17 @@ export default function ProjectCard({ project }: { project: Project }) {
 
         <div className="flex items-center gap-2 mb-6 shrink-0 z-20 relative">
           <div 
-            className={`px-3 py-1 rounded-full text-[9px] font-bold whitespace-nowrap shrink-0 uppercase tracking-widest border transition-all ${project.status === "Deployed" ? "pulse-red" : ""}`}
+            className={`px-3 py-1 rounded-full text-[9px] font-bold whitespace-nowrap shrink-0 uppercase tracking-widest border transition-all ${isLive ? "pulse-red" : ""}`}
             style={{ 
-              borderColor: project.status === "Deployed" ? "rgba(239, 68, 68, 0.4)" : (isHovered ? colors.striking : "rgba(255,255,255,0.2)"), 
-              color: project.status === "Deployed" ? "#ef4444" : (isHovered ? colors.striking : "rgba(255,255,255,0.6)"),
-              backgroundColor: project.status === "Deployed" ? "rgba(239, 68, 68, 0.1)" : "transparent",
-              boxShadow: project.status === "Deployed" ? "0 0 10px rgba(239, 68, 68, 0.2)" : "none"
+              borderColor: isLive ? "rgba(239, 68, 68, 0.4)" : (isHovered ? colors.striking : "rgba(255,255,255,0.2)"), 
+              color: isLive ? "#ef4444" : (isHovered ? colors.striking : "rgba(255,255,255,0.6)"),
+              backgroundColor: isLive ? "rgba(239, 68, 68, 0.1)" : "transparent",
+              boxShadow: isLive ? "0 0 10px rgba(239, 68, 68, 0.2)" : "none"
             }}
           >
-            {project.status === "Deployed" ? (
+            {isLive ? (
               <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,1)] animate-pulse block" />LIVE</span>
-            ) : project.status}
+            ) : "Demo offline"}
           </div>
         </div>
 

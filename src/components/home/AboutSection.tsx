@@ -116,7 +116,7 @@ export default function AboutSection() {
                   My perspective is dual-rooted. I started my career in clinical rehabilitation (BPT) before transitioning into Healthcare Administration (MHA) and high-stakes strategy consulting. This allows me to architect solutions that respect clinical workflows while driving the $35B+ efficiencies required by modern revenue cycles.
                 </p>
                 <p>
-                   The 12 projects in this portfolio implement the four pillars of Digital Transformation: <span className="text-foreground">Readiness</span>, <span className="text-foreground">Interoperability</span>, <span className="text-foreground">Efficiency</span>, and <span className="text-foreground">Care Delivery</span>. They serve as a proof-of-concept for my thesis: that the next decade of healthcare will be defined by the quality of its reasoning infrastructure.
+                   The 10 projects in this portfolio implement the four pillars of Digital Transformation: <span className="text-foreground">Readiness</span>, <span className="text-foreground">Interoperability</span>, <span className="text-foreground">Efficiency</span>, and <span className="text-foreground">Care Delivery</span>. They serve as a proof-of-concept for my thesis: that the next decade of healthcare will be defined by the quality of its reasoning infrastructure.
                 </p>
               </div>
             </AnimateIn>

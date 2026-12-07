@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { projects } from "@/data/projects";
+import { publishedProjects } from "@/data/projects";
 import ProjectHero from "@/components/projects/ProjectHero";
 import CaseStudyContent from "@/components/projects/CaseStudyContent";
 import StackStrip from "@/components/projects/StackStrip";
@@ -11,10 +11,13 @@ import ProjectLinks from "@/components/projects/ProjectLinks";
 import InterstitialFeatures from "@/components/projects/InterstitialFeatures";
 import AnimateIn from "@/components/ui/AnimateIn";
 
+// Unpublished slugs return 404
+export const dynamicParams = false;
+
 // ─── Static params ────────────────────────────────────────────────────────────
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return publishedProjects.map((p) => ({ slug: p.slug }));
 }
 
 // ─── Per-page metadata ────────────────────────────────────────────────────────
@@ -25,10 +28,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = publishedProjects.find((p) => p.slug === slug);
   if (!project) return { title: "Not Found" };
   return {
-    title: `${project.name} — Dr. Piyush Sharma`,
+    title: `${project.name} | Piyush Sharma`,
     description: project.oneLiner,
   };
 }
@@ -52,7 +55,7 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = publishedProjects.find((p) => p.slug === slug);
   if (!project) notFound();
 
   return (

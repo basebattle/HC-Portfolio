@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { DM_Serif_Display, DM_Sans, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import "../styles/globals.css";
+import "./globals.css";
 import BadgeMarquee from "@/components/BadgeMarquee";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import FlowingLine from "@/components/ui/FlowingLine";
+import { SITE_URL } from "@/lib/site";
 
 const dmSerifDisplay = DM_Serif_Display({
   variable: "--font-dm-serif",
@@ -26,6 +27,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  // "./" resolves to each page's own path
+  alternates: { canonical: "./" },
   title: "A Strategic Architect's Portfolio | Healthcare AI & Agentic Ecosystems",
   description: "Specializing in the intersection of Clinical Intelligence, Financial Optimization, and Strategic Governance through Agentic AI implementations.",
   keywords: ["Healthcare AI", "Agentic Ecosystems", "Clinical Intelligence", "FHIR-MCP", "Healthcare Strategy", "Strategic Governance"],
@@ -33,14 +37,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Agentic Architect - Healthcare AI Strategy Portfolio",
     description: "Architectural DX frameworks and agentic clinical implementations by Piyush Sharma.",
-    url: "https://agent-architect.vercel.app",
+    url: "./",
     siteName: "The Agentic Architect",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dr Piyush Sharma | Healthcare AI Architect",
+    title: "Piyush Sharma | Healthcare AI Architect",
     description: "Agentic clinical implementations and strategic ecosystems.",
   },
   icons: {
@@ -54,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body
         className={`${dmSerifDisplay.variable} ${dmSans.variable} ${jetbrainsMono.variable} antialiased selection:bg-primary/20`}
       >

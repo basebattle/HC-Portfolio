@@ -14,6 +14,8 @@ export interface Project {
   tags?: string[];
   github: string | null;
   live: string | null;
+  // Demo URL that is dead or asleep. Move it back to `live` once redeployed.
+  offlineDemo?: string;
   simulation?: string | null;
   deepDive?: string | null;
   features?: { name: string; benefit: string; icon?: "zap" | "shield" | "cpu" | "check" }[];
@@ -95,7 +97,7 @@ export const projects: Project[] = [
       { name: "Compliance Governor", benefit: "Intercepts and scores flags before submission.", icon: "shield" }
     ],
     kpis: ["Auth cycle: 14 days to 3 days", "Denial rate: 12% to 5%", "Staff time: 45 min to < 5 min"],
-    veteran: "Directly extends Optum Member Forms Agentic AI implementations.",
+    veteran: "References the CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F).",
     heroNumber: "6",
     heroUnit: "AGENT NODES",
     descriptor: "LangGraph DAG automating 45-min clinical workflows",
@@ -127,7 +129,8 @@ export const projects: Project[] = [
     stack: ["Python", "Streamlit", "LangGraph", "Claude API", "Pandas"],
     tags: ["HFMA", "RCM", "Streamlit"],
     github: "https://github.com/basebattle/revenue-cycle-dashboard",
-    live: "https://payvider-dashboard.streamlit.app",
+    live: null,
+    offlineDemo: "https://payvider-dashboard.streamlit.app",
     kpis: ["Days in A/R: 45 to 28", "Clean Claim Rate: 78% to 94%", "Admin cost: 28% to 18%"],
     veteran: "Every KPI uses HFMA-benchmarked calculation methodology.",
     heroNumber: "12",
@@ -162,7 +165,8 @@ export const projects: Project[] = [
     stack: ["Python", "LangGraph", "FastAPI", "MCP", "Streamlit"],
     tags: ["CARC", "RARC", "X12"],
     github: "https://github.com/basebattle/claims-denial-agent",
-    live: "https://claims-denial-agent.streamlit.app",
+    live: null,
+    offlineDemo: "https://claims-denial-agent.streamlit.app",
     kpis: ["Denial rate: 12% to 9.6%", "CARC/RARC root-cause mapping", "Rework cost avoidance"],
     veteran: "References X12 835 remittance advice parsing and CARC/RARC denial taxonomy.",
     heroNumber: "5K",
@@ -197,7 +201,8 @@ export const projects: Project[] = [
     stack: ["dbt", "DuckDB", "Tuva Project", "Streamlit", "Python"],
     tags: ["VBC", "dbt", "CMS-HCC"],
     github: "https://github.com/basebattle/vbc-analyzer",
-    live: "https://vbc-analyzer.streamlit.app",
+    live: null,
+    offlineDemo: "https://vbc-analyzer.streamlit.app",
     kpis: ["Episode-level TCOC calculation", "Risk-adjustment sensitivity (CMS-HCC V28)"],
     veteran: "References CMS-HCC V28 risk-adjustment recalibration methodology.",
     heroNumber: "$0",
@@ -336,7 +341,8 @@ export const projects: Project[] = [
     stack: ["Synthea", "Python", "Streamlit", "CMS BSFCC"],
     tags: ["Synthea", "Pipelines", "CMS"],
     github: "https://github.com/basebattle/synthea-cohort-generator",
-    live: "https://synthea-cohort-generator.streamlit.app",
+    live: null,
+    offlineDemo: "https://synthea-cohort-generator.streamlit.app",
     kpis: ["Cohort statistical fidelity", "Data quality scorecard"],
     veteran: "References synthetic data validation against CMS public-use files.",
     heroNumber: "1K",
@@ -370,7 +376,8 @@ export const projects: Project[] = [
     stack: ["Python", "Streamlit", "NEWS2 Engine", "RAG Classifier", "FHIR R4"],
     tags: ["NEWS2", "AHCaH", "RAG"],
     github: "https://github.com/basebattle/hah-intelligence",
-    live: "https://hah-intelligence.streamlit.app",
+    live: null,
+    offlineDemo: "https://hah-intelligence.streamlit.app",
     kpis: ["NEWS2 escalation accuracy", "CMS AHCaH waiver compliance"],
     veteran: "References 42 CFR §412.65 for AHCaH conditions.",
     heroNumber: "20",
@@ -404,7 +411,7 @@ export const projects: Project[] = [
     stack: ["Strategic Planning", "FHIR", "AI Governance"],
     tags: ["Strategy", "Thesis"],
     github: null,
-    live: "/404",
+    live: null,
     kpis: ["Clinical Data Viability", "Terminology Resolution Rate"],
     veteran: "A systemic overview of AI transition challenges.",
     heroNumber: "6",
@@ -438,7 +445,7 @@ export const projects: Project[] = [
     stack: ["Multi-Agent Orchestration", "LangGraph", "Clinical NLP"],
     tags: ["Orchestration", "Analysis"],
     github: null,
-    live: "/404",
+    live: null,
     kpis: ["Authorization Cycle Compression", "Denial Rate Reduction"],
     veteran: "Explores the financial and clinical impacts of prior auth.",
     heroNumber: "5",
@@ -455,3 +462,6 @@ export const projects: Project[] = [
     role: "Author."
   }
 ];
+
+// WIP entries have no content yet. They stay here until rewritten as Insights articles.
+export const publishedProjects = projects.filter((p) => p.status !== "WIP");

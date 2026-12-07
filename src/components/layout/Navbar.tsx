@@ -1,20 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X, Download } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
 
 const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Impact", href: "#impact" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/projects" },
+  { label: "Playbook", href: "/playbook" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    const [path, hash] = href.split("#");
+    if (hash) return pathname === "/" && activeSection === hash;
+    return pathname === path || pathname.startsWith(`${path}/`);
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -25,13 +34,14 @@ export default function Navbar() {
       }
     }, { rootMargin: "-30% 0px -70% 0px" });
 
-    NAV_ITEMS.forEach(item => {
-      const el = document.querySelector(item.href);
+    NAV_ITEMS.forEach((item) => {
+      const hash = item.href.split("#")[1];
+      const el = hash ? document.getElementById(hash) : null;
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -48,11 +58,7 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const handleNavClick = (href: string) => {
-    setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+  const closeMenu = () => setMobileOpen(false);
 
   return (
     <>
@@ -66,10 +72,10 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16">
 
             {/* Logo */}
-            <a
+            <Link
               href="/"
               className="flex items-center gap-3 shrink-0"
-              aria-label="Dr. Piyush Sharma — home"
+              aria-label="Piyush Sharma, home"
             >
               {/* PS badge */}
               <span
@@ -85,52 +91,37 @@ export default function Navbar() {
                 className="hidden sm:block text-[17px] font-medium tracking-tight text-[#F5ECD7]"
                 style={{ fontFamily: "var(--font-dm-serif)" }}
               >
-                Dr. Piyush Sharma
+                Piyush Sharma
               </span>
-            </a>
+            </Link>
 
             {/* Desktop nav */}
             <nav className="hidden md:flex items-center gap-1 relative" aria-label="Primary">
               {NAV_ITEMS.map((item) => (
-                <button
+                <Link
                   key={item.href}
-                  onClick={() => handleNavClick(item.href)}
+                  href={item.href}
                   className="relative px-4 py-2 text-sm font-medium text-[#F5ECD7]/70 hover:text-[#F5ECD7] rounded-lg hover:bg-white/5 transition-colors duration-150 cursor-pointer"
                   style={{ fontFamily: "var(--font-dm-sans)" }}
                 >
                   {item.label}
-                  {activeSection === item.href.substring(1) && (
+                  {isActive(item.href) && (
                     <motion.div
                       layoutId="nav-indicator"
                       className="absolute bottom-0 left-0 right-0 h-[2px] bg-neon-teal"
                       style={{ boxShadow: "0 0 10px var(--neon-teal)" }}
                     />
                   )}
-                </button>
+                </Link>
               ))}
             </nav>
 
             {/* Desktop CTA + mobile hamburger */}
             <div className="flex items-center gap-3">
-              {/* Desktop CTAs */}
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden md:inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium text-[#F5ECD7]/80 hover:text-[#F5ECD7] transition-colors duration-150 border border-[#F5ECD7]/20 hover:bg-white/5"
-                style={{ fontFamily: "var(--font-dm-sans)" }}
-              >
-                <Download size={16} className="mr-2" />
-                Resume
-              </a>
-
               {/* CTA */}
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("#contact");
-                }}
+              <Link
+                href="/#contact"
+                onClick={closeMenu}
                 className="hidden md:inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold text-[#1A2B4A] transition-opacity duration-150 hover:opacity-95 active:opacity-90"
                 style={{
                   background: "var(--foreground)",
@@ -138,7 +129,7 @@ export default function Navbar() {
                 }}
               >
                 Book a Walkthrough
-              </a>
+              </Link>
 
               {/* Hamburger */}
               <button
@@ -174,22 +165,20 @@ export default function Navbar() {
         >
           <div className="px-4 py-4 flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
-              <button
+              <Link
                 key={item.href}
-                onClick={() => handleNavClick(item.href)}
+                href={item.href}
+                onClick={closeMenu}
                 className="w-full text-left px-4 py-3 text-base font-medium text-white/80 hover:text-white hover:bg-white/5 rounded-lg transition-colors duration-150 cursor-pointer"
                 style={{ fontFamily: "var(--font-dm-sans)" }}
               >
                 {item.label}
-              </button>
+              </Link>
             ))}
             <div className="pt-3 pb-1">
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("#contact");
-                }}
+              <Link
+                href="/#contact"
+                onClick={closeMenu}
                 className="flex items-center justify-center w-full px-4 py-3 rounded-lg text-base font-semibold text-white transition-opacity duration-150 hover:opacity-90"
                 style={{
                   background: "linear-gradient(135deg, #0D7377 0%, #00BFA5 100%)",
@@ -197,17 +186,7 @@ export default function Navbar() {
                 }}
               >
                 Book a Walkthrough
-              </a>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 flex items-center justify-center w-full px-4 py-3 rounded-lg text-base font-medium text-white/80 hover:text-white transition-all duration-150 border border-white/20 hover:bg-white/5"
-                style={{ fontFamily: "var(--font-dm-sans)" }}
-              >
-                <Download size={18} className="mr-2" />
-                Download Resume
-              </a>
+              </Link>
             </div>
           </div>
         </nav>

@@ -117,7 +117,7 @@ export default function ProjectLinks({ github, live, simulation, deepDive }: Pro
               className="inline-block w-1.5 h-1.5 rounded-full"
               style={{ backgroundColor: "rgba(232,237,240,0.25)" }}
             />
-            Technical Preview — in development
+            Live demo offline
           </div>
         )}
 

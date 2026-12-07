@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, ChevronRight, Sparkles, Activity, ShieldCheck, BarChart3, Zap } from "lucide-react";
 import AnimateIn from "@/components/ui/AnimateIn";
 import CountUpMetric from "@/components/ui/CountUpMetric";
-import Image from "next/image";
 
 const TYPEWRITER_WORDS = ["Clinician.", "Builder.", "Strategist."];
 
@@ -145,7 +144,8 @@ export default function HeroSection() {
       {/* ── Main Content ── */}
       <div className="relative z-10 flex-1 flex items-center">
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-32 pb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center">
+          {/* TODO: add a portrait column once a new neutral-background photo exists */}
+          <div className="max-w-4xl">
 
             {/* ── Left Column: Identity ── */}
             <div className="flex flex-col gap-10">
@@ -214,32 +214,6 @@ export default function HeroSection() {
                   </button>
                 </div>
               </AnimateIn>
-            </div>
-
-            {/* ── Right Column: Seamless Background Image ── */}
-            <div className="hidden lg:flex justify-end items-center relative h-[700px] w-full col-span-1">
-               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 2 }}
-                className="absolute right-0 w-[120%] h-full pointer-events-none"
-               >
-                  <Image 
-                    src="/speaker-bg.jpg" 
-                    alt="Strategic Leadership" 
-                    fill 
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover opacity-60"
-                    style={{
-                      objectPosition: "30% center",
-                      maskImage: "linear-gradient(to left, black 40%, transparent 90%), linear-gradient(to bottom, black 50%, transparent 100%)",
-                      WebkitMaskImage: "linear-gradient(to left, black 40%, transparent 90%), linear-gradient(to bottom, black 50%, transparent 100%)"
-                    }}
-                    priority
-                  />
-                  {/* Subtle Atmosphere Overlay */}
-                  <div className="absolute inset-0 bg-radial-at-r from-transparent via-background/40 to-background opacity-80" />
-               </motion.div>
             </div>
 
           </div>

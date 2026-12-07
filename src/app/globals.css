@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0A0F1A;
-  --foreground: #F8FAFC;
+  --background: #0F1923;
+  --foreground: #E8EDF0;
   --primary: #00B7FF;
   --primary-foreground: #FFFFFF;
   
@@ -52,6 +52,9 @@
   --color-primary: var(--primary);
   --color-clinical: var(--clinical);
   --color-financial: var(--financial);
+  --color-neon-pink: var(--neon-pink);
+  --color-neon-teal: var(--neon-teal);
+  --color-neon-blue: var(--neon-blue);
   --font-sans: var(--font-dm-sans);
   --font-serif: var(--font-dm-serif);
   --font-mono: var(--font-jetbrains-mono);
@@ -183,4 +186,8 @@ html, body {
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }

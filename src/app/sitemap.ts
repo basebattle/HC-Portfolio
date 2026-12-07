@@ -1,11 +1,10 @@
 import { MetadataRoute } from 'next'
-import { projects } from '@/data/projects'
+import { publishedProjects } from '@/data/projects'
+import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://agent-architect.vercel.app'
-  
-  const projectUrls = projects.map((p) => ({
-    url: `${baseUrl}/projects/${p.slug}`,
+  const projectUrls = publishedProjects.map((p) => ({
+    url: `${SITE_URL}/projects/${p.slug}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
@@ -13,11 +12,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: baseUrl,
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
     },
+    ...['/projects', '/playbook'].map((path) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
     ...projectUrls,
   ]
 }

@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import { projects } from "@/data/projects";
+import { publishedProjects } from "@/data/projects";
 import { Github } from "lucide-react";
 import ProjectCard from "@/components/projects/ProjectCard";
 import AnimateIn from "@/components/ui/AnimateIn";
@@ -45,9 +45,9 @@ interface ProjectGridProps {
 }
 
 export default function ProjectGrid({ standalone = false }: ProjectGridProps) {
-  const clinicalProjects = projects.filter(p => p.category === "Clinical Intelligence");
-  const financialProjects = projects.filter(p => p.category === "Financial Optimization");
-  const governanceProjects = projects.filter(p => p.category === "Strategic Governance");
+  const clinicalProjects = publishedProjects.filter(p => p.category === "Clinical Intelligence");
+  const financialProjects = publishedProjects.filter(p => p.category === "Financial Optimization");
+  const governanceProjects = publishedProjects.filter(p => p.category === "Strategic Governance");
 
   return (
     <section

@@ -23,7 +23,7 @@ export default function Footer() {
             fontFamily: "var(--font-dm-sans)",
           }}
         >
-          &copy; {year} Dr. Piyush Sharma. All rights reserved.
+          &copy; {year} Piyush Sharma. All rights reserved.
         </p>
 
         {/* Right — icon links */}
@@ -62,15 +62,6 @@ export default function Footer() {
           >
             <Linkedin size={16} />
           </a>
-          <span
-            className="text-xs"
-            style={{
-              color: "rgba(232,237,240,0.15)",
-              fontFamily: "var(--font-dm-sans)",
-            }}
-          >
-            Built with Next.js 15
-          </span>
         </div>
       </div>
     </footer>
