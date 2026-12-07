@@ -12,7 +12,7 @@ import { ACCENT, Eyebrow, Section, primaryButton, secondaryButton, shell } from 
 export const metadata: Metadata = { title: `Piyush Sharma | ${HEADLINE}` };
 
 const FEATURED = ["prior-auth", "claims-denial", "haira"];
-const STANDARDS = ["CMS-0057-F", "X12 835", "HL7 FHIR R4", "CDS Hooks", "HFMA"];
+const STANDARDS = ["CMS-0057-F", "X12 835", "HL7 FHIR R4", "CDS Hooks", "NEWS2"];
 const LAYERS = [
   { name: "Readiness", text: "Governance comes first, because it decides what may be deployed." },
   { name: "Interoperability", text: "Governed access to clinical data, built once and reused." },
@@ -75,7 +75,7 @@ export default function Home() {
             <dd className="text-sm text-foreground/60">On synthetic or test data. Sourced: public repositories.</dd>
           </div>
           <div className="p-6">
-            <dt className="text-3xl font-serif text-foreground">US standards</dt>
+            <dt className="text-3xl font-serif text-foreground">Standards</dt>
             <dd className="text-xs font-mono text-foreground/60 mt-1">{STANDARDS.join(" · ")}</dd>
           </div>
         </dl>

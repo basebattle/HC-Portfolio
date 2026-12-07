@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
     },
-    ...['/projects', '/demos/claims-denial', '/insights', '/playbook', '/about', '/contact'].map((path) => ({
+    ...['/projects', '/demos/claims-denial', '/demos/hcls-revenue-cycle', '/demos/vbc-analyzer', '/demos/hah-monitoring', '/demos/synthea-cohorts', '/insights', '/playbook', '/about', '/contact'].map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
