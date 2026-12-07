@@ -127,7 +127,7 @@ export default function Home() {
                   <p className="text-foreground/70"><span className="text-foreground">Built: </span>{p.built}</p>
                   <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
                     <Link href={`/projects/${slug}`} className={secondaryButton}>Read the case <ArrowRight size={16} /></Link>
-                    {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4 text-foreground/80 hover:text-foreground">Open the live demo</a>}
+                    {p.live && <Link href={p.live} target={p.live.startsWith("/") ? undefined : "_blank"} rel="noopener noreferrer" className="text-sm underline underline-offset-4 text-foreground/80 hover:text-foreground">Open the live demo</Link>}
                   </div>
                 </div>
                 <div className={`visual-bed p-7 sm:p-10 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/10 ${i % 2 ? "lg:order-first lg:border-l-0 lg:border-r" : ""}`}>

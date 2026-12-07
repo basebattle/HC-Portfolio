@@ -99,7 +99,7 @@ export default async function CasePage({ params }: Props) {
 
         <Block title="Try it">
           <div className="flex flex-wrap gap-3">
-            {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className={primaryButton}>Live demo</a>}
+            {p.live && <Link href={p.live} target={p.live.startsWith("/") ? undefined : "_blank"} rel="noopener noreferrer" className={primaryButton}>Live demo</Link>}
             {p.simulation && <a href={p.simulation} target="_blank" rel="noopener noreferrer" className={secondaryButton}>Simulator</a>}
             <a href={p.github} target="_blank" rel="noopener noreferrer" className={secondaryButton}>Source code</a>
           </div>

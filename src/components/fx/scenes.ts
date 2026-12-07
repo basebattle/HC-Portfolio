@@ -338,6 +338,7 @@ export const SCENES: Record<string, Scene> = {
   "/": network,
   "/projects": streams,
   "/projects/claims-denial": denials,
+  "/demos/claims-denial": denials,
   "/projects/hcls-revenue-cycle": leaks,
   "/projects/vbc-analyzer": benchmark,
   "/projects/prior-auth": checkpoints,
