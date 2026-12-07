@@ -12,13 +12,13 @@ export default function WorkIndex() {
 
   return (
     <>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by domain">
+      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by domain">
         {[null, ...TAGS].map((t) => (
           <button
             key={t ?? "all"}
             onClick={() => setTag(t)}
             aria-pressed={tag === t}
-            className={`px-4 py-2 rounded-full text-sm border cursor-pointer ${tag === t ? "border-neon-teal text-foreground" : "border-white/10 text-foreground/60"}`}
+            className={`px-4 py-2 rounded-full text-sm border cursor-pointer ${tag === t ? "border-neon-teal bg-neon-teal text-background font-semibold" : "border-white/15 text-foreground/65 hover:text-foreground"}`}
           >
             {t ?? "All"}
           </button>

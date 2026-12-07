@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function InsightsPage() {
   return (
-    <main className="bg-background min-h-[70vh] pb-20">
+    <main className="min-h-[70vh] pb-20">
       <PageHeader eyebrow="Insights" title="Healthcare AI, minus the hype" intro="Written from public sources, with every number labelled." />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <Link href="/playbook" className={`${card} block max-w-2xl hover:border-neon-teal/50 transition-colors`}>

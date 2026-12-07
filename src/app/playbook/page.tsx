@@ -6,7 +6,7 @@ import AnimateIn from "@/components/ui/AnimateIn";
 
 export default function PlaybookPage() {
   return (
-    <main className="min-h-screen bg-background relative pt-32 pb-24 overflow-hidden selection:bg-neon-teal/30">
+    <main className="min-h-screen relative pt-32 pb-24 overflow-hidden selection:bg-neon-teal/30">
       {/* Background glow effects */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-neon-teal/5 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-neon-blue/5 blur-[100px] rounded-full pointer-events-none" />
@@ -41,7 +41,7 @@ export default function PlaybookPage() {
         </AnimateIn>
 
         {/* Content Body */}
-        <div className="prose prose-invert prose-lg max-w-none prose-headings:font-normal prose-h2:text-white prose-h2:mt-16 prose-h2:mb-6 prose-p:text-slate-300 prose-p:leading-relaxed prose-li:text-slate-300 prose-strong:text-white" style={{ fontFamily: "var(--font-dm-sans)" }}>
+        <div className="essay prose prose-invert prose-lg max-w-none prose-headings:font-normal prose-h2:text-white prose-h2:mt-16 prose-h2:mb-6 prose-p:text-slate-300 prose-p:leading-relaxed prose-li:text-slate-300 prose-strong:text-white" style={{ fontFamily: "var(--font-dm-sans)" }}>
           
           <AnimateIn delay={0.3}>
             {/* Executive Summary */}
@@ -56,7 +56,7 @@ export default function PlaybookPage() {
 
           <AnimateIn delay={0.4}>
             {/* Phase 1 */}
-            <h2 className="flex items-center gap-4" style={{ fontFamily: "var(--font-dm-serif)" }}>
+            <h2 className="flex flex-wrap items-center gap-x-4" style={{ fontFamily: "var(--font-dm-serif)" }}>
               <span className="text-neon-blue font-mono text-2xl opacity-50">01</span> Phase 1: Readiness
               <span className="text-lg text-slate-400 font-sans tracking-tight ml-2 border-l border-white/10 pl-4">(Structural and Cultural Governance)</span>
             </h2>
@@ -78,7 +78,7 @@ export default function PlaybookPage() {
 
           <AnimateIn delay={0.5}>
             {/* Phase 2 */}
-            <h2 className="flex items-center gap-4" style={{ fontFamily: "var(--font-dm-serif)" }}>
+            <h2 className="flex flex-wrap items-center gap-x-4" style={{ fontFamily: "var(--font-dm-serif)" }}>
               <span className="text-neon-teal font-mono text-2xl opacity-50">02</span> Phase 2: Interoperability
               <span className="text-lg text-slate-400 font-sans tracking-tight ml-2 border-l border-white/10 pl-4">(From Static Silos to Reasoning Access)</span>
             </h2>
@@ -100,7 +100,7 @@ export default function PlaybookPage() {
 
           <AnimateIn delay={0.6}>
             {/* Phase 3 */}
-            <h2 className="flex items-center gap-4" style={{ fontFamily: "var(--font-dm-serif)" }}>
+            <h2 className="flex flex-wrap items-center gap-x-4" style={{ fontFamily: "var(--font-dm-serif)" }}>
               <span className="text-neon-pink font-mono text-2xl opacity-50">03</span> Phase 3: Efficiency
               <span className="text-lg text-slate-400 font-sans tracking-tight ml-2 border-l border-white/10 pl-4">(The Autonomous Revenue Lifecycle)</span>
             </h2>
@@ -122,7 +122,7 @@ export default function PlaybookPage() {
 
           <AnimateIn delay={0.7}>
             {/* Phase 4 */}
-            <h2 className="flex items-center gap-4" style={{ fontFamily: "var(--font-dm-serif)" }}>
+            <h2 className="flex flex-wrap items-center gap-x-4" style={{ fontFamily: "var(--font-dm-serif)" }}>
               <span className="text-white font-mono text-2xl opacity-50">04</span> Phase 4: Care Delivery
               <span className="text-lg text-slate-400 font-sans tracking-tight ml-2 border-l border-white/10 pl-4">(The Kinetic Command Centre)</span>
             </h2>

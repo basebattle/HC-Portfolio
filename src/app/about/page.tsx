@@ -27,15 +27,15 @@ const CREDENTIALS = [
 
 export default function AboutPage() {
   return (
-    <main className="bg-background pb-16">
+    <main className="pb-16">
       <PageHeader eyebrow="About" title="Piyush Sharma" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-10 md:grid-cols-[2fr_1fr] items-start">
-        <p className="text-xl leading-relaxed text-foreground/80">
+        <p className="text-2xl leading-relaxed font-serif text-foreground/85">
           I am a healthcare consultant who helps leaders decide where AI is worth the money and the risk. I trained as a physiotherapist
           and then in hospital administration, so I look at a workflow from both the bedside and the balance sheet. I build my own proof,
           because a working prototype exposes bad assumptions faster than a slide does.
         </p>
-        <Image src="/hero-profile.png" alt="Portrait of Piyush Sharma" width={320} height={320} className="rounded-2xl bg-white w-full max-w-xs" />
+        <Image src="/hero-profile.png" alt="Portrait of Piyush Sharma" width={320} height={320} className="rounded-[2rem] bg-white w-full max-w-xs border border-white/15 shadow-[0_30px_80px_-30px_rgba(0,183,255,0.5)]" />
       </div>
 
       <Section title="Where the perspective comes from">

@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Contact | Piyush Sharma", descriptio
 
 export default function ContactPage() {
   return (
-    <main className="bg-background min-h-[70vh] pb-20">
+    <main className="min-h-[70vh] pb-20">
       <PageHeader eyebrow="Contact" title="Send me the decision you are facing" intro="Say what you are deciding and by when." />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-wrap gap-4">
         <a href={`mailto:${EMAIL}`} className={primaryButton}>{EMAIL}</a>

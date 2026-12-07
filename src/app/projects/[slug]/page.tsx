@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GROUPS, getProject, projects } from "@/data/projects";
-import { Eyebrow, FigureBlock, card, primaryButton, secondaryButton } from "@/components/site/ui";
+import { VISUALS } from "@/components/site/visuals";
+import { ACCENT, Eyebrow, FigureBlock, card, primaryButton, secondaryButton, shell } from "@/components/site/ui";
 
 // Unknown slugs return 404
 export const dynamicParams = false;
@@ -19,16 +20,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${project.name} | Piyush Sharma`, description: project.question };
 }
 
+const SECTIONS = ["The problem", "The decision", "What the work shows", "Grounded in", "How it was built", "Try it", "Limits", "Next"];
+const anchor = (title: string) => title.toLowerCase().replaceAll(" ", "-");
+
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-t border-white/10 pt-8 flex flex-col gap-4">
-      <h2 className="text-2xl font-serif text-foreground">{title}</h2>
+    <section id={anchor(title)} className="reveal scroll-mt-28 border-t border-white/10 pt-8 flex flex-col gap-4">
+      <h2 className="text-3xl font-serif text-foreground">{title}</h2>
       {children}
     </section>
   );
 }
 
-const body = "text-foreground/70 leading-relaxed";
+const body = "text-lg text-foreground/70 leading-relaxed";
 const link = "underline text-foreground";
 
 export default async function CasePage({ params }: Props) {
@@ -36,16 +40,34 @@ export default async function CasePage({ params }: Props) {
   if (!p) notFound();
   const group = GROUPS.find((g) => g.id === p.group)!;
   const related = getProject(p.related)!;
+  const Visual = VISUALS[p.slug];
+  const accent = ACCENT[p.group];
 
   return (
-    <main className="bg-background min-h-screen">
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 pt-32 pb-20 flex flex-col gap-10">
-        <header className="flex flex-col gap-4">
+    <main className="min-h-screen" style={{ "--accent": accent } as React.CSSProperties}>
+      <header className={`${shell} pt-36 sm:pt-44 pb-14 grid gap-10 items-center ${Visual ? "lg:grid-cols-[1.5fr_1fr]" : ""}`}>
+        <div className="rise flex flex-col gap-6">
           <Link href={`/projects#${group.id}`}><Eyebrow>{group.title}</Eyebrow></Link>
-          <h1 className="text-4xl sm:text-5xl font-serif text-foreground">{p.question}</h1>
-          <p className="text-sm font-bold uppercase tracking-widest text-foreground/40">{p.name} · Prototype on synthetic or test data</p>
-        </header>
+          <h1 className="text-4xl sm:text-6xl font-serif leading-[1.06] text-foreground text-balance max-w-4xl">{p.question}</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: accent }}>{p.name}</p>
+          <p className="text-sm font-mono text-foreground/55">Prototype on synthetic or test data</p>
+        </div>
+        {Visual && <div className="panel visual-bed rise p-7" style={{ animationDelay: "0.12s" }}><Visual /></div>}
+      </header>
 
+      <div className={`${shell} pb-24 grid lg:grid-cols-[14rem_1fr] gap-12`}>
+        <nav aria-label="On this page" className="hidden lg:block">
+          <ol className="sticky top-28 flex flex-col border-l border-white/10">
+            {SECTIONS.map((title) => (
+              <li key={title}>
+                <a href={`#${anchor(title)}`} className="block pl-4 py-1.5 text-sm text-foreground/55 border-l -ml-px border-transparent hover:border-neon-teal hover:text-foreground">
+                  {title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <article className="max-w-3xl flex flex-col gap-12 min-w-0">
         <Block title="The problem">
           <p className={body}>{p.problem}</p>
           {p.market && <div className={card}><FigureBlock figure={p.market} /></div>}
@@ -98,7 +120,8 @@ export default async function CasePage({ params }: Props) {
             The thinking behind it: <Link href="/playbook" className={link}>The Cognitive Health Stack</Link>
           </p>
         </Block>
-      </article>
+        </article>
+      </div>
     </main>
   );
 }

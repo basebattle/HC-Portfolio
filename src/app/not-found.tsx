@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="min-h-[70vh] flex flex-col items-center justify-center gap-6 px-6 pt-32 pb-24 text-center bg-background">
+    <main className="min-h-[70vh] flex flex-col items-center justify-center gap-6 px-6 pt-32 pb-24 text-center">
       <span className="text-[11px] font-bold tracking-[0.4em] uppercase text-neon-teal">404</span>
       <h1 className="text-4xl sm:text-5xl font-serif text-foreground">This page doesn&apos;t exist</h1>
       <p className="max-w-md text-foreground/60">The link is old or mistyped. The work and the playbook are still here.</p>

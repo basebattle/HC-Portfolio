@@ -24,28 +24,6 @@
   --radius: 0.75rem;
 }
 
-@layer components {
-  .glow-pink {
-    box-shadow: 0 0 20px rgba(255, 0, 122, 0.3);
-  }
-  .glow-teal {
-    box-shadow: 0 0 20px rgba(0, 245, 212, 0.3);
-  }
-  .glow-blue {
-    box-shadow: 0 0 20px rgba(0, 183, 255, 0.3);
-  }
-  .border-beam {
-    position: relative;
-    overflow: hidden;
-  }
-}
-
-@keyframes border-beam {
-  0% { transform: scale(0.95); opacity: 0.5; }
-  50% { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(0.95); opacity: 0.5; }
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -58,25 +36,6 @@
   --font-sans: var(--font-dm-sans);
   --font-serif: var(--font-dm-serif);
   --font-mono: var(--font-jetbrains-mono);
-  
-  --animate-glint: glint 2s ease-in-out infinite;
-
-  @keyframes glint {
-    0% {
-      transform: translateX(-100%) skewX(-12deg);
-      opacity: 0;
-    }
-
-    50% {
-      transform: translateX(100%) skewX(-12deg);
-      opacity: 0.15;
-    }
-
-    100% {
-      transform: translateX(200%) skewX(-12deg);
-      opacity: 0;
-    }
-  }
 }
 
 body {
@@ -86,28 +45,213 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── Responsive Typography ── */
-@media (max-width: 768px) {
-  h1 { font-size: 2.5rem !important; line-height: 1.1 !important; }
-  h2 { font-size: 2rem !important; line-height: 1.2 !important; }
-  h3 { font-size: 1.5rem !important; }
-  
-  .glow-blue, .glow-teal, .glow-pink {
-    text-shadow: none !important; /* Disable heavy glows on mobile for performance */
-  }
+/* Page atmosphere: a faint ruled grid under two colour blooms, plus film grain */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1100px;
+  z-index: -1;
+  background:
+    radial-gradient(700px 480px at 85% 0%, rgba(0, 183, 255, 0.14), transparent 70%),
+    radial-gradient(600px 420px at 0% 30%, rgba(0, 245, 212, 0.09), transparent 70%),
+    linear-gradient(rgba(232, 237, 240, 0.045) 1px, transparent 1px) 0 0 / 100% 64px,
+    linear-gradient(90deg, rgba(232, 237, 240, 0.045) 1px, transparent 1px) 50% 0 / 64px 100%;
+  mask-image: linear-gradient(#000 55%, transparent);
+  pointer-events: none;
 }
 
-/* ── Container Fixes ── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.05;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 html, body {
-  overflow-x: hidden;
-  position: relative;
-  width: 100%;
+  overflow-x: clip;
 }
 
-* {
-  box-sizing: border-box;
+body {
+  position: relative;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--neon-teal);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .panel {
+    border-radius: 2rem;
+    border: 1px solid rgba(232, 237, 240, 0.12);
+    background: linear-gradient(160deg, rgba(232, 237, 240, 0.045), rgba(8, 15, 22, 0.75));
+  }
+
+  .chip {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid rgba(232, 237, 240, 0.3);
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    color: rgba(232, 237, 240, 0.8);
+  }
+
+  .accent-text {
+    background: linear-gradient(100deg, var(--neon-teal), var(--neon-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.08em;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0, 245, 212, 0.65);
+  }
+
+  .hero-photo {
+    object-position: 42% 40%;
+  }
+
+  .lift {
+    border-radius: 1.5rem;
+    border: 1px solid rgba(232, 237, 240, 0.1);
+    padding: 1.5rem;
+    background: rgba(232, 237, 240, 0.03);
+    transition: translate 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .lift:hover {
+    translate: 0 -4px;
+    border-color: var(--accent);
+    box-shadow: 0 24px 48px -28px var(--accent);
+  }
+
+  .question-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(232, 237, 240, 0.08);
+    font-size: 1.0625rem;
+    color: rgba(232, 237, 240, 0.75);
+    transition: color 0.2s, padding 0.2s, border-color 0.2s;
+  }
+  li:last-child > .question-row {
+    border-bottom: 0;
+  }
+  .question-row:hover,
+  .question-row:focus-visible {
+    color: var(--foreground);
+    padding-left: 0.75rem;
+    border-color: var(--accent);
+  }
+  .question-row:hover svg {
+    color: var(--accent);
+  }
+
+  .visual-bed {
+    background:
+      radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent),
+      rgba(8, 15, 22, 0.6);
+  }
+
+  .slab {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(0, 245, 212, 0.25);
+    background: linear-gradient(180deg, rgba(0, 245, 212, 0.09), rgba(0, 183, 255, 0.03));
+    box-shadow: 0 10px 0 -4px rgba(0, 183, 255, 0.12);
+  }
+
+  .cta {
+    background:
+      radial-gradient(500px 300px at 15% 0%, rgba(0, 245, 212, 0.2), transparent 70%),
+      radial-gradient(500px 300px at 85% 100%, rgba(255, 0, 122, 0.16), transparent 70%),
+      rgba(8, 15, 22, 0.7);
+  }
+
+  .range {
+    width: 100%;
+    accent-color: var(--neon-teal);
+    cursor: pointer;
+  }
+
+  /* Long-form spacing. The typography plugin is not installed. */
+  .essay h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 4rem 0 1.25rem;
+  }
+  .essay p {
+    margin-bottom: 1.25rem;
+    line-height: 1.75;
+  }
+  .essay ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    line-height: 1.75;
+  }
+
+  .flow-node {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 1px solid var(--neon-teal);
+  }
+}
+
+/* Motion. Content is fully visible without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .flow-node {
+    animation: pulse-node 3.15s infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220px;
+    }
+    .grow-bar {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes grow {
+  from { scale: 0 1; transform-origin: left; }
+  to { transform-origin: left; }
+}
+
+@keyframes pulse-node {
+  0%, 12% { background: var(--neon-teal); box-shadow: 0 0 14px var(--neon-teal); }
+  30%, 100% { background: transparent; box-shadow: none; }
 }

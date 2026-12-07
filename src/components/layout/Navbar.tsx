@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Github, Menu, X } from "lucide-react";
-import { GITHUB_URL } from "@/lib/site";
+import { EMAIL, GITHUB_URL } from "@/lib/site";
 
 const NAV_ITEMS = [
   { label: "Work", href: "/projects" },
@@ -25,7 +25,7 @@ export default function Navbar() {
         href={item.href}
         onClick={() => setOpen(false)}
         aria-current={active ? "page" : undefined}
-        className={`px-4 py-2 text-sm font-medium border-b-2 ${active ? "border-neon-teal text-foreground" : "border-transparent text-foreground/60 hover:text-foreground"}`}
+        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${active ? "bg-white/10 text-foreground" : "text-foreground/65 hover:text-foreground"}`}
       >
         {item.label}
       </Link>
@@ -33,16 +33,19 @@ export default function Navbar() {
   });
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 border-b border-white/10 backdrop-blur-lg" style={{ background: "rgba(15,25,35,0.92)" }}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="fixed top-3 inset-x-3 z-50 max-w-6xl mx-auto rounded-[2rem] border border-white/12 backdrop-blur-xl" style={{ background: "rgba(10,18,27,0.82)" }}>
+      <div className="pl-6 pr-3 h-16 flex items-center justify-between gap-4">
         <Link href="/" onClick={() => setOpen(false)} className="flex flex-col leading-tight">
-          <span className="font-serif text-lg text-foreground">Piyush Sharma</span>
+          <span className="font-serif text-lg text-[#F5ECD7]">Piyush Sharma</span>
           <span className="text-[10px] tracking-widest text-foreground/50">BPT, MHA</span>
         </Link>
         <nav className="hidden md:flex items-center" aria-label="Primary">{links}</nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2 text-foreground/60 hover:text-foreground">
             <Github size={18} />
+          </a>
+          <a href={`mailto:${EMAIL}`} className="hidden sm:inline-flex ml-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-neon-teal text-background hover:shadow-[0_0_24px_rgba(0,245,212,0.45)] transition-shadow">
+            Email me
           </a>
           <button className="md:hidden p-2 text-foreground" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>
             {open ? <X size={20} /> : <Menu size={20} />}
