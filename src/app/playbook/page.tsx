@@ -10,18 +10,17 @@ export default function PlaybookPage() {
       {/* Background glow effects */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-neon-teal/5 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-neon-blue/5 blur-[100px] rounded-full pointer-events-none" />
-      <div className="absolute inset-0 opacity-[0.02] mix-blend-overlay" style={{ backgroundImage: `url('https://www.transparenttextures.com/patterns/natural-paper.png')` }} />
 
       <div className="max-w-4xl mx-auto px-6 relative z-10">
         
         {/* Navigation */}
         <AnimateIn delay={0.1}>
           <Link 
-            href="/#solutions" 
+            href="/insights" 
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-colors mb-16 group"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            Back to Portfolio
+            Back to Insights
           </Link>
         </AnimateIn>
 
@@ -51,7 +50,7 @@ export default function PlaybookPage() {
               Modern healthcare systems are currently trapped in a state of &quot;digital lethargy.&quot; Legacy infrastructure and fragmented data silos act as a tax on clinical outcomes and operational margins. This playbook outlines a four-pillar methodology designed to transition healthcare organisations from reactive entities into proactive, intelligence-led systems.
             </p>
             <p className="p-6 rounded-2xl bg-white/5 border border-white/10 italic text-white/90 shadow-xl my-8">
-              The core thesis is simple: <strong className="text-neon-teal">Readiness governs the Interoperability layer, which in turn enables Efficiency and safe Care Delivery.</strong> By treating AI governance not as a hurdle but as the foundational substrate, we unlock sub-second data liquidity. This allows for the automation of administrative friction and the deployment of real-time clinical risk triage. We are no longer building better databases. We are building the &quot;Reasoning Layer&quot; for the hospital of the future.
+              The core thesis is simple: <strong className="text-neon-teal">Readiness governs the Interoperability layer, which in turn enables Efficiency and safe Care Delivery.</strong> By treating AI governance not as a hurdle but as the foundational substrate, we create the conditions for the automation of administrative friction and the deployment of real-time clinical risk triage. We are no longer building better databases. We are building the &quot;Reasoning Layer&quot; for the hospital of the future.
             </p>
           </AnimateIn>
 
@@ -66,13 +65,13 @@ export default function PlaybookPage() {
             </p>
             <ul className="space-y-4 marker:text-neon-blue">
               <li>
-                <strong className="text-white">The HAIRA 35-Point Audit:</strong> We employ the Health AI Risk Assessment (HAIRA) framework to evaluate 35 critical points across data lineage, bias mitigation, and clinical safety.
+                <strong className="text-white">The HAIRA 35-question assessment:</strong> We use an adaptation of the Healthcare AI Governance Readiness Assessment (HAIRA) to score readiness across data governance, algorithmic oversight and clinical validation.
               </li>
               <li>
                 <strong className="text-white">Maturity Benchmarking:</strong> We assess the cultural readiness of clinical staff to ensure that AI tools augment rather than disrupt established workflows.
               </li>
               <li>
-                <strong className="text-white">Governance as a Catalyst:</strong> By formalising risk at the start, we eliminate the &quot;pilot purgatory&quot; that stalls most digital initiatives.
+                <strong className="text-white">Governance as a Catalyst:</strong> By formalising risk at the start, we reduce the &quot;pilot purgatory&quot; that stalls most digital initiatives.
               </li>
             </ul>
           </AnimateIn>
@@ -91,10 +90,10 @@ export default function PlaybookPage() {
                 <strong className="text-white">The MCP Framework:</strong> We implement the Model Context Protocol (MCP) to provide LLMs and agents with real-time, secure access to clinical data.
               </li>
               <li>
-                <strong className="text-white">Sub-Second Integration:</strong> By optimising the FHIR-MCP bridge, we achieve sub-second latency. This ensures that the &quot;Reasoning Layer&quot; operates on the most current patient state.
+                <strong className="text-white">Fresh patient context:</strong> The bridge reads from FHIR at the moment of the question, so the &quot;Reasoning Layer&quot; works from the current patient state.
               </li>
               <li>
-                <strong className="text-white">Eliminating Silos:</strong> We move beyond simple data exchange. We create a unified fabric where telemetry, labs, and imaging are instantly available for algorithmic analysis.
+                <strong className="text-white">Eliminating Silos:</strong> We move beyond simple data exchange. We create a unified fabric where telemetry, labs, and imaging are available for algorithmic analysis.
               </li>
             </ul>
           </AnimateIn>
@@ -110,13 +109,13 @@ export default function PlaybookPage() {
             </p>
             <ul className="space-y-4 marker:text-neon-pink">
               <li>
-                <strong className="text-white">Prior-Auth &amp; Denials:</strong> We deploy agentic workflows to handle complex clinical documentation. This achieves a <strong className="text-neon-pink">80% reduction in manual review</strong> for Prior-Authorisation and Denials.
+                <strong className="text-white">Prior-Auth &amp; Denials:</strong> We deploy agentic workflows to handle complex clinical documentation. The aim is to <strong className="text-neon-pink">cut manual review</strong> in prior authorisation and denials, measured against a baseline taken first.
               </li>
               <li>
                 <strong className="text-white">Admin Automation:</strong> By automating high-volume, low-complexity tasks, we redirect human capital toward patient-facing roles.
               </li>
               <li>
-                <strong className="text-white">Operational Margin Expansion:</strong> This phase ensures the digital transformation programme is self-funding by recapturing lost revenue and reducing the cost to collect.
+                <strong className="text-white">Operational Margin Expansion:</strong> The goal of this phase is a programme that funds itself by recapturing lost revenue and reducing the cost to collect.
               </li>
             </ul>
           </AnimateIn>
@@ -135,10 +134,10 @@ export default function PlaybookPage() {
                 <strong className="text-white">Intelligent Command Centres:</strong> We centralise data into a real-time &quot;brain&quot; for the hospital. This allows for precise bed management and resource allocation.
               </li>
               <li>
-                <strong className="text-white">NEWS2 Risk Triage:</strong> We implement automated NEWS2 (National Early Warning Score) tracking. The system identifies deteriorating patients minutes or hours before a physical code is called.
+                <strong className="text-white">NEWS2 Risk Triage:</strong> We implement automated NEWS2 (National Early Warning Score) tracking. The aim is to flag deteriorating patients earlier, so a nurse can act.
               </li>
               <li>
-                <strong className="text-white">Predictive Staffing:</strong> By analysing real-time patient acuity and inflow, we predict staffing requirements with surgical precision. This reduces agency spend and improves nurse-to-patient ratios.
+                <strong className="text-white">Predictive Staffing:</strong> By analysing real-time patient acuity and inflow, we forecast staffing needs, with the goal of lower agency spend and better nurse-to-patient ratios.
               </li>
             </ul>
           </AnimateIn>
@@ -157,26 +156,26 @@ export default function PlaybookPage() {
             {/* Quick Links Nav */}
             <div className="mt-16 pt-12 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <Link 
-                href="/#impact"
+                href="/about"
                 className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group"
               >
                 <div className="w-10 h-10 rounded-full bg-neon-teal/10 flex items-center justify-center text-neon-teal">
                    <FileText size={18} />
                 </div>
                 <div>
-                   <span className="block text-xs font-bold uppercase tracking-widest text-slate-400 group-hover:text-white">Impact</span>
-                   <span className="text-sm font-serif text-white/60">View Metrics</span>
+                   <span className="block text-xs font-bold uppercase tracking-widest text-slate-400 group-hover:text-white">About</span>
+                   <span className="text-sm font-serif text-white/60">How I work</span>
                 </div>
               </Link>
               <Link 
-                href="/#portfolio"
+                href="/projects"
                 className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group"
               >
                 <div className="w-10 h-10 rounded-full bg-neon-pink/10 flex items-center justify-center text-neon-pink">
                    <Globe size={18} />
                 </div>
                 <div>
-                   <span className="block text-xs font-bold uppercase tracking-widest text-slate-400 group-hover:text-white">Portfolio</span>
+                   <span className="block text-xs font-bold uppercase tracking-widest text-slate-400 group-hover:text-white">Work</span>
                    <span className="text-sm font-serif text-white/60">See Implementations</span>
                 </div>
               </Link>

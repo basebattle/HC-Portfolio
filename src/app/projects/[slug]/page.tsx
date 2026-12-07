@@ -1,134 +1,104 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Image from "next/image";
-import { publishedProjects } from "@/data/projects";
-import ProjectHero from "@/components/projects/ProjectHero";
-import CaseStudyContent from "@/components/projects/CaseStudyContent";
-import StackStrip from "@/components/projects/StackStrip";
-import OutcomeCards from "@/components/projects/OutcomeCards";
-import VeteranSignal from "@/components/projects/VeteranSignal";
-import ProjectLinks from "@/components/projects/ProjectLinks";
-import InterstitialFeatures from "@/components/projects/InterstitialFeatures";
-import AnimateIn from "@/components/ui/AnimateIn";
+import { GROUPS, getProject, projects } from "@/data/projects";
+import { Eyebrow, FigureBlock, card, primaryButton, secondaryButton } from "@/components/site/ui";
 
-// Unpublished slugs return 404
+// Unknown slugs return 404
 export const dynamicParams = false;
 
-// ─── Static params ────────────────────────────────────────────────────────────
-
 export function generateStaticParams() {
-  return publishedProjects.map((p) => ({ slug: p.slug }));
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
-// ─── Per-page metadata ────────────────────────────────────────────────────────
+type Props = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const project = publishedProjects.find((p) => p.slug === slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = getProject((await params).slug);
   if (!project) return { title: "Not Found" };
-  return {
-    title: `${project.name} | Piyush Sharma`,
-    description: project.oneLiner,
-  };
+  return { title: `${project.name} | Piyush Sharma`, description: project.question };
 }
 
-// ─── Divider ─────────────────────────────────────────────────────────────────
-
-function Divider() {
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div
-      className="h-px w-full"
-      style={{ background: "rgba(255,255,255,0.06)" }}
-    />
+    <section className="border-t border-white/10 pt-8 flex flex-col gap-4">
+      <h2 className="text-2xl font-serif text-foreground">{title}</h2>
+      {children}
+    </section>
   );
 }
 
-// ─── Page ─────────────────────────────────────────────────────────────────────
+const body = "text-foreground/70 leading-relaxed";
+const link = "underline text-foreground";
 
-export default async function ProjectDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const project = publishedProjects.find((p) => p.slug === slug);
-  if (!project) notFound();
+export default async function CasePage({ params }: Props) {
+  const p = getProject((await params).slug);
+  if (!p) notFound();
+  const group = GROUPS.find((g) => g.id === p.group)!;
+  const related = getProject(p.related)!;
 
   return (
-    <div
-      className="min-h-screen"
-      style={{ backgroundColor: "#0A0F1A" }}
-    >
-      {/* ── Radial bloom behind hero ── */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 45% at 60% 0%, rgba(0, 183, 255, 0.08) 0%, transparent 65%)",
-        }}
-      />
+    <main className="bg-background min-h-screen">
+      <article className="max-w-3xl mx-auto px-4 sm:px-6 pt-32 pb-20 flex flex-col gap-10">
+        <header className="flex flex-col gap-4">
+          <Link href={`/projects#${group.id}`}><Eyebrow>{group.title}</Eyebrow></Link>
+          <h1 className="text-4xl sm:text-5xl font-serif text-foreground">{p.question}</h1>
+          <p className="text-sm font-bold uppercase tracking-widest text-foreground/40">{p.name} · Prototype on synthetic or test data</p>
+        </header>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-24 flex flex-col gap-16">
-        
-        {/* ── Project Visual ── */}
-        {project.visual && (
-          <AnimateIn from="top" delay={0.1}>
-            <div className="relative w-full aspect-video rounded-[32px] overflow-hidden border border-white/10 shadow-2xl group">
-               <Image 
-                 src={project.visual} 
-                 alt={`${project.name} Architecture`} 
-                 fill 
-                 className="object-cover group-hover:scale-105 transition-transform duration-1000"
-               />
-               <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F1A] via-transparent to-transparent opacity-60" />
-               <div className="absolute bottom-8 left-8">
-                  <div className="px-4 py-2 rounded-full bg-background/80 backdrop-blur-md border border-white/10 text-[10px] font-bold uppercase tracking-widest text-slate-300">
-                    High-Fidelity Architecture
-                  </div>
-               </div>
-            </div>
-          </AnimateIn>
-        )}
+        <Block title="The problem">
+          <p className={body}>{p.problem}</p>
+          {p.market && <div className={card}><FigureBlock figure={p.market} /></div>}
+        </Block>
 
-        {/* ── (1+2) Hero: status bar, H1, one-liner, metric callout ── */}
-        <ProjectHero project={project} />
+        <Block title="The decision">
+          <p className={body}>{p.decision}</p>
+        </Block>
 
-        <Divider />
+        <Block title="What the work shows">
+          <p className={body}>{p.shows}</p>
+          {p.figure && <div className={card}><FigureBlock figure={p.figure} /></div>}
+        </Block>
 
-        {/* ── Interstitial Feature Deep-Dive ── */}
-        <InterstitialFeatures features={project.features} />
+        <Block title="Grounded in">
+          <p className={body}>
+            {p.grounding.text}{" "}
+            {p.grounding.url && <a href={p.grounding.url} target="_blank" rel="noopener noreferrer" className={link}>Source</a>}
+          </p>
+        </Block>
 
-        {project.features && <Divider />}
+        <Block title="How it was built">
+          <p className={body}>{p.built} {p.approach}</p>
+          <details className="text-sm text-foreground/60">
+            <summary className="cursor-pointer">Stack</summary>
+            <p className="mt-2">{p.stack.join(", ")}</p>
+          </details>
+        </Block>
 
-        {/* ── (3+4) Problem + Before/After evolution ── */}
-        <CaseStudyContent project={project} />
+        <Block title="Try it">
+          <div className="flex flex-wrap gap-3">
+            {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className={primaryButton}>Live demo</a>}
+            {p.simulation && <a href={p.simulation} target="_blank" rel="noopener noreferrer" className={secondaryButton}>Simulator</a>}
+            <a href={p.github} target="_blank" rel="noopener noreferrer" className={secondaryButton}>Source code</a>
+          </div>
+          {!p.live && <p className="text-sm text-foreground/50">The live demo is offline.</p>}
+        </Block>
 
-        <Divider />
+        <Block title="Limits">
+          <ul className={`${body} list-disc pl-5 flex flex-col gap-2`}>
+            {p.limits.map((l) => <li key={l}>{l}</li>)}
+          </ul>
+        </Block>
 
-        {/* ── (5) Stack strip ── */}
-        <StackStrip stack={project.stack} />
-
-        <Divider />
-
-        {/* ── (6) Three KPI outcome cards ── */}
-        <OutcomeCards kpis={project.kpis} />
-
-        {/* ── (7) Links ── */}
-        <Divider />
-        <AnimateIn from="bottom" delay={0}>
-          <ProjectLinks github={project.github} live={project.live} simulation={project.simulation} deepDive={project.deepDive} />
-        </AnimateIn>
-
-        <Divider />
-
-        {/* ── (8) Veteran signal blockquote ── */}
-        <VeteranSignal text={project.veteran} />
-      </div>
-    </div>
+        <Block title="Next">
+          <p className={body}>
+            Related case: <Link href={`/projects/${related.slug}`} className={link}>{related.question}</Link>
+          </p>
+          <p className={body}>
+            The thinking behind it: <Link href="/playbook" className={link}>The Cognitive Health Stack</Link>
+          </p>
+        </Block>
+      </article>
+    </main>
   );
 }

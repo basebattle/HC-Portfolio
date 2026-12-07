@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import ProjectGrid from "@/components/home/ProjectGrid";
+import WorkIndex from "@/components/site/WorkIndex";
+import { PageHeader } from "@/components/site/ui";
 
 export const metadata: Metadata = {
-  title: "All Projects | Piyush Sharma",
-  description:
-    "10 healthcare AI projects across Clinical Intelligence, Financial Optimization, and Strategic Governance.",
+  title: "Work | Piyush Sharma",
+  description: "Healthcare AI prototypes, grouped by the decision they help a leader make.",
 };
 
-export default function ProjectsPage() {
+export default function WorkPage() {
   return (
-    <main style={{ backgroundColor: "#0F1923", minHeight: "100vh" }}>
-      <ProjectGrid standalone />
+    <main className="bg-background min-h-screen pb-16">
+      <PageHeader eyebrow="Work" title="Find your decision" intro="Each case starts with a leader's question and ends with what the prototype cannot prove." />
+      <WorkIndex />
     </main>
   );
 }

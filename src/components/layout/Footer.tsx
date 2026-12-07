@@ -1,68 +1,19 @@
-"use client";
+import Link from "next/link";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
 
-import { Github, Linkedin } from "lucide-react";
+const link = "hover:text-foreground transition-colors";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer
-      className="border-t px-4 sm:px-6 lg:px-8 py-8"
-      style={{
-        borderColor: "rgba(255,255,255,0.06)",
-        background: "#080F16",
-      }}
-    >
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-
-        {/* Left — name + copyright */}
-        <p
-          className="text-xs text-center sm:text-left"
-          style={{
-            color: "rgba(232,237,240,0.28)",
-            fontFamily: "var(--font-dm-sans)",
-          }}
-        >
-          &copy; {year} Piyush Sharma. All rights reserved.
-        </p>
-
-        {/* Right — icon links */}
-        <div className="flex items-center gap-4">
-          <a
-            href="https://github.com/basebattle"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="transition-colors duration-150"
-            style={{ color: "rgba(232,237,240,0.28)" }}
-            onMouseEnter={(e) =>
-              ((e.currentTarget as HTMLAnchorElement).style.color = "#E8EDF0")
-            }
-            onMouseLeave={(e) =>
-            ((e.currentTarget as HTMLAnchorElement).style.color =
-              "rgba(232,237,240,0.28)")
-            }
-          >
-            <Github size={16} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/basebattle/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="transition-colors duration-150"
-            style={{ color: "rgba(232,237,240,0.28)" }}
-            onMouseEnter={(e) =>
-              ((e.currentTarget as HTMLAnchorElement).style.color = "#5C9BF5")
-            }
-            onMouseLeave={(e) =>
-            ((e.currentTarget as HTMLAnchorElement).style.color =
-              "rgba(232,237,240,0.28)")
-            }
-          >
-            <Linkedin size={16} />
-          </a>
-        </div>
+    <footer className="border-t border-white/10 px-4 sm:px-6 lg:px-8 py-8" style={{ background: "#080F16" }}>
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-foreground/50">
+        <p>&copy; {new Date().getFullYear()} Piyush Sharma. Views are my own.</p>
+        <nav className="flex gap-5" aria-label="Footer">
+          <Link href="/contact" className={link}>Contact</Link>
+          <a href={`mailto:${EMAIL}`} className={link}>Email</a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={link}>GitHub</a>
+        </nav>
       </div>
     </footer>
   );
