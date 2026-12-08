@@ -52,7 +52,7 @@ export default function RevCycleDemo() {
     return mine.filter((r) => r.denied).length / Math.max(1, mine.length);
   }, [rows, payer]);
 
-  const W = 640, H = 190, padL = 36, padB = 22;
+  const W = 640, H = 190, padL = 48, padB = 22;
   const maxRate = Math.max(0.2, ...series.map((s) => s.rate)) * 1.1;
   const x = (d: number) => padL + (d / DAYS) * (W - padL - 8);
   const y = (r: number) => 8 + (1 - r / maxRate) * (H - padB - 8);
@@ -135,7 +135,7 @@ export default function RevCycleDemo() {
 
           <div className="flex flex-col gap-5" aria-live="polite">
             <figure className="flex flex-col gap-2">
-              <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Four week denial rate for ${PAYERS[payer].label}`} className="w-full">
+              <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Four week denial rate for ${PAYERS[payer].label}`} className="chart w-full">
                 {[0, 0.5, 1].map((f) => (
                   <g key={f}>
                     <line x1={padL} x2={W - 8} y1={y(maxRate * f)} y2={y(maxRate * f)} stroke="rgba(255,255,255,0.08)" />

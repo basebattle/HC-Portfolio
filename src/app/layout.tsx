@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, DM_Sans, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -45,6 +45,9 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
   },
 };
+
+// Matches the phone browser's toolbar to the page background
+export const viewport: Viewport = { themeColor: "#0F1923" };
 
 export default function RootLayout({
   children,

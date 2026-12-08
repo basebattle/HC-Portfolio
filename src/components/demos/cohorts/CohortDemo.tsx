@@ -116,7 +116,7 @@ export default function CohortDemo() {
         </header>
         <div className="grid lg:grid-cols-[1.4fr_1fr] gap-8">
           <div className="overflow-x-auto -mx-2">
-            <table className="w-full text-sm min-w-[420px]">
+            <table className="w-full text-xs sm:text-sm sm:min-w-[420px]">
               <thead>
                 <tr className="text-left text-foreground/50">
                   <th className="px-2 py-2 font-medium">Against the profile</th>

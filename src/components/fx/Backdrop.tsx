@@ -48,6 +48,9 @@ export default function Backdrop() {
     let pointer: Pointer = null;
     let render: Frame | null = null;
     let w = 0, h = 0;
+    // Phones get a lighter backdrop to save battery and keep scrolling smooth
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const gap = touch ? 48 : 30;
     const move = (e: PointerEvent) => { pointer = { x: e.clientX, y: e.clientY }; };
     const paint = (dt: number) => {
       t += dt;
@@ -56,8 +59,8 @@ export default function Backdrop() {
     };
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
-      // About 30 frames a second keeps the glass blur cheap
-      if (now - last < 30) return;
+      // 20 to 30 frames a second keeps the glass blur cheap
+      if (now - last < gap) return;
       paint(Math.min(0.06, (now - last) / 1000));
       last = now;
     };
@@ -67,7 +70,7 @@ export default function Backdrop() {
       if (cancelled) return;
       const scene = SCENES[path] ?? SCENES["/"];
       const build = () => {
-        const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        const dpr = Math.min(touch ? 1 : 1.5, window.devicePixelRatio || 1);
         w = window.innerWidth; h = window.innerHeight;
         canvas.width = w * dpr; canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

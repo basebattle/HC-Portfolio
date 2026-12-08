@@ -318,6 +318,26 @@ html {
 }
 
 /* Solid surfaces for people who ask for less transparency */
+/* Touch screens: controls big enough for a thumb, and no zoom when a field takes focus (iOS zooms below 16px) */
+@media (pointer: coarse) {
+  select,
+  textarea,
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]) { font-size: 16px; }
+  input[type="range"] { min-height: 44px; }
+  button,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]),
+  footer nav a { min-height: 44px; }
+  footer nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; }
+}
+
+/* Small screens: chart labels stay readable once the drawing scales down, and the glass blur costs less */
+@media (max-width: 639px) {
+  .chart text { font-size: 20px; }
+  .glass { -webkit-backdrop-filter: blur(10px) saturate(170%); backdrop-filter: blur(10px) saturate(170%); }
+  .nav-glass { -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .glass {
     background: #16222e;

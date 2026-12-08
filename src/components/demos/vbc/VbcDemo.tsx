@@ -144,7 +144,7 @@ export default function VbcDemo() {
           ))}
         </div>
         <figure className="flex flex-col gap-2">
-          <svg viewBox="0 0 560 150" role="img" aria-label="Distribution of settlements across 2,000 simulated groups" className="w-full">
+          <svg viewBox="0 0 560 150" role="img" aria-label="Distribution of settlements across 2,000 simulated groups" className="chart w-full">
             {hist.map((n, i) => {
               const mid = -edge + ((i + 0.5) / bins) * 2 * edge;
               const h = (n / maxBin) * 120;
@@ -171,7 +171,7 @@ export default function VbcDemo() {
           </p>
         </header>
         <div className="overflow-x-auto -mx-2">
-          <table className="w-full text-sm min-w-[480px]">
+          <table className="w-full text-xs sm:text-sm sm:min-w-[480px]">
             <thead>
               <tr className="text-left text-foreground/50">
                 <th className="px-2 py-2 font-medium">Provider</th>

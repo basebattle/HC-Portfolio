@@ -218,31 +218,34 @@ export default function ClaimsDenialDemo() {
         </div>
 
         <div className="overflow-x-auto -mx-2">
-          <table className="w-full text-sm min-w-[560px]">
+          <table className="w-full text-sm sm:min-w-[560px]">
             <thead>
               <tr className="text-left text-foreground/50">
                 <th className="px-2 py-2 font-medium">Claim</th>
                 <th className="px-2 py-2 font-medium">Payer</th>
-                <th className="px-2 py-2 font-medium">Service</th>
+                <th className="px-2 py-2 font-medium hidden sm:table-cell">Service</th>
                 <th className="px-2 py-2 font-medium text-right">At risk</th>
                 <th className="px-2 py-2 font-medium text-right">Score</th>
-                <th className="px-2 py-2 font-medium">Main driver</th>
+                <th className="px-2 py-2 font-medium hidden sm:table-cell">Main driver</th>
               </tr>
             </thead>
             <tbody>
               {top.map((s) => (
                 <tr key={s.claim.id} className="border-t border-white/10">
                   <td className="px-2 py-2.5">
-                    <button type="button" className="font-mono text-neon-teal underline underline-offset-4"
+                    <button type="button" className="font-mono whitespace-nowrap text-neon-teal underline underline-offset-4"
                       onClick={() => { setClaim(s.claim); document.getElementById("score")?.scrollIntoView({ behavior: "smooth" }); }}>
                       {s.claim.id}
                     </button>
                   </td>
-                  <td className="px-2 py-2.5 text-foreground/70">{PAYERS[s.claim.payer].label}</td>
-                  <td className="px-2 py-2.5 text-foreground/70">{s.claim.serviceLine}</td>
+                  <td className="px-2 py-2.5 text-foreground/70">
+                    {PAYERS[s.claim.payer].label}
+                    <span className="block sm:hidden text-xs text-foreground/50">{s.fired[0]?.label ?? "None"}</span>
+                  </td>
+                  <td className="px-2 py-2.5 text-foreground/70 hidden sm:table-cell">{s.claim.serviceLine}</td>
                   <td className="px-2 py-2.5 text-right font-mono">{money(s.exposure)}</td>
                   <td className="px-2 py-2.5 text-right font-mono" style={{ color: BAND_COLOR[s.band] }}>{s.score}</td>
-                  <td className="px-2 py-2.5 text-foreground/70">{s.fired[0]?.label ?? "None"}</td>
+                  <td className="px-2 py-2.5 text-foreground/70 hidden sm:table-cell">{s.fired[0]?.label ?? "None"}</td>
                 </tr>
               ))}
             </tbody>

@@ -25,7 +25,7 @@ export default function Navbar() {
         href={item.href}
         onClick={() => setOpen(false)}
         aria-current={active ? "page" : undefined}
-        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${active ? "bg-white/10 text-foreground" : "text-foreground/65 hover:text-foreground"}`}
+        className={`px-4 py-3 md:py-2 rounded-full text-sm font-medium transition-colors ${active ? "bg-white/10 text-foreground" : "text-foreground/65 hover:text-foreground"}`}
       >
         {item.label}
       </Link>
@@ -41,13 +41,13 @@ export default function Navbar() {
         </Link>
         <nav className="hidden md:flex items-center" aria-label="Primary">{links}</nav>
         <div className="flex items-center gap-1">
-          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2 text-foreground/60 hover:text-foreground">
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-[13px] text-foreground/60 hover:text-foreground">
             <Github size={18} />
           </a>
           <a href={`mailto:${EMAIL}`} className="hidden sm:inline-flex ml-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-neon-teal text-background hover:shadow-[0_0_24px_rgba(0,245,212,0.45)] transition-shadow">
             Email me
           </a>
-          <button className="md:hidden p-2 text-foreground" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>
+          <button className="md:hidden p-3 text-foreground" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
