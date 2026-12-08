@@ -31,7 +31,7 @@ export default function WorkIndex() {
           <Section key={g.id} id={g.id} eyebrow={g.blurb} title={g.title}>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {items.map((p) => (
-                <ProjectCard key={p.slug} href={`/projects/${p.slug}`} {...p} live={Boolean(p.live)} />
+                <ProjectCard key={p.slug} href={`/projects/${p.slug}`} {...p} />
               ))}
             </div>
           </Section>

@@ -62,16 +62,19 @@ export function FigureBlock({ figure }: { figure: Figure }) {
   );
 }
 
-export function ProjectCard({ href, group, question, name, problem, built, figure, live }: {
-  href: string; group: GroupId; question: string; name: string; problem: string; built: string; figure?: Figure; live: boolean;
+// The question link covers the whole card. The demo link sits above it, so each can be tapped.
+export function ProjectCard({ href, group, question, name, problem, built, figure, live, reveal = true }: {
+  href: string; group: GroupId; question: string; name: string; problem: string; built: string; figure?: Figure; live: string | null; reveal?: boolean;
 }) {
   return (
-    <Link href={href} className="glass lift reveal flex flex-col gap-4" style={{ "--accent": ACCENT[group] } as React.CSSProperties}>
+    <article className={`glass lift ${reveal ? "reveal" : ""} flex w-full flex-col gap-4`} style={{ "--accent": ACCENT[group] } as React.CSSProperties}>
       <span className="flex items-center justify-between gap-3">
         <span className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: ACCENT[group] }}>{name}</span>
         <ArrowUpRight size={18} className="shrink-0 text-foreground/50" />
       </span>
-      <h3 className="text-2xl font-serif leading-snug text-foreground">{question}</h3>
+      <h3 className="text-2xl font-serif leading-snug text-foreground">
+        <Link href={href} className="after:absolute after:inset-0 after:rounded-[1.5rem]">{question}</Link>
+      </h3>
       <p className="text-sm text-foreground/70">{problem}</p>
       <p className="text-sm text-foreground/70"><span className="text-foreground">Built: </span>{built}</p>
       {figure && (
@@ -80,10 +83,17 @@ export function ProjectCard({ href, group, question, name, problem, built, figur
           {figure.caption}. <span className="text-foreground/50">{figure.label}.</span>
         </p>
       )}
-      <span className="mt-auto flex items-center gap-2 text-xs font-mono text-foreground/55">
-        <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-neon-teal" : "bg-white/30"}`} />
-        {live ? "Live demo" : "Demo offline"}
-      </span>
-    </Link>
+      {live ? (
+        <Link href={live} target={live.startsWith("/") ? undefined : "_blank"} rel="noopener noreferrer" className="relative z-10 mt-auto inline-flex min-h-11 w-fit items-center gap-2 text-sm text-foreground underline underline-offset-4 decoration-neon-teal/60">
+          <span className="h-1.5 w-1.5 rounded-full bg-neon-teal" />
+          Open the live demo
+        </Link>
+      ) : (
+        <span className="mt-auto flex min-h-11 items-center gap-2 text-xs font-mono text-foreground/55">
+          <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+          Case study
+        </span>
+      )}
+    </article>
   );
 }

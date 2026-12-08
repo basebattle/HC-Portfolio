@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
-import { GROUPS, getProject, projects } from "@/data/projects";
+import { GROUPS, projects } from "@/data/projects";
 import { METHOD } from "@/lib/method";
 import { EMAIL, GITHUB_URL, HEADLINE, LINKEDIN_URL } from "@/lib/site";
 import ClaimsFlow from "@/components/site/ClaimsFlow";
-import { VISUALS } from "@/components/site/visuals";
+import ProjectRail from "@/components/site/ProjectRail";
 import { ACCENT, Eyebrow, Section, primaryButton, secondaryButton, shell } from "@/components/site/ui";
 
 export const metadata: Metadata = { title: `Piyush Sharma | ${HEADLINE}` };
@@ -81,6 +81,13 @@ export default function Home() {
         </dl>
       </div>
 
+      <Section id="work" eyebrow="Projects" title="From a leader's question to a testable proof">
+        <ProjectRail first={FEATURED} />
+        <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 mt-8 text-lg text-foreground underline underline-offset-8 decoration-neon-teal/60">
+          All {projects.length} cases <ArrowRight size={18} />
+        </Link>
+      </Section>
+
       <Section id="denials" eyebrow="Try the thinking" title="What is a prevented denial worth?">
         <ClaimsFlow />
       </Section>
@@ -111,35 +118,6 @@ export default function Home() {
             </div>
           ))}
         </div>
-      </Section>
-
-      <Section eyebrow="Selected work" title="From a leader's question to a testable proof">
-        <div className="flex flex-col gap-8">
-          {FEATURED.map((slug, i) => {
-            const p = getProject(slug)!;
-            const Visual = VISUALS[slug]!;
-            return (
-              <article key={slug} className="glass panel reveal grid lg:grid-cols-[1.25fr_1fr] overflow-hidden" style={{ "--accent": ACCENT[p.group] } as React.CSSProperties}>
-                <div className="p-7 sm:p-10 flex flex-col gap-5">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.25em]" style={{ color: ACCENT[p.group] }}>{p.name}</p>
-                  <h3 className="text-3xl sm:text-4xl font-serif leading-tight text-foreground">{p.question}</h3>
-                  <p className="text-foreground/70">{p.problem}</p>
-                  <p className="text-foreground/70"><span className="text-foreground">Built: </span>{p.built}</p>
-                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
-                    <Link href={`/projects/${slug}`} className={secondaryButton}>Read the case <ArrowRight size={16} /></Link>
-                    {p.live && <Link href={p.live} target={p.live.startsWith("/") ? undefined : "_blank"} rel="noopener noreferrer" className="text-sm underline underline-offset-4 text-foreground/80 hover:text-foreground">Open the live demo</Link>}
-                  </div>
-                </div>
-                <div className={`visual-bed p-7 sm:p-10 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/10 ${i % 2 ? "lg:order-first lg:border-l-0 lg:border-r" : ""}`}>
-                  <Visual />
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        <Link href="/projects" className="inline-flex items-center gap-2 mt-10 text-lg text-foreground underline underline-offset-8 decoration-neon-teal/60">
-          All {projects.length} cases <ArrowRight size={18} />
-        </Link>
       </Section>
 
       <Section eyebrow="Method" title="How I work">
