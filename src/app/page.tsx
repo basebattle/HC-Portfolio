@@ -54,7 +54,7 @@ export default function Home() {
             />
             <p className="glass !absolute left-4 bottom-4 right-4 rounded-2xl px-5 py-4 font-serif text-2xl text-foreground">
               Piyush Sharma
-              <span className="block font-sans text-sm text-foreground/70">Bedside training. Balance sheet questions.</span>
+              <span className="block font-sans text-sm text-foreground/70">Senior Healthcare Consultant, US Healthcare</span>
             </p>
           </div>
         </div>
